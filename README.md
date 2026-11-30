@@ -3,7 +3,8 @@
 A microservices parking tracker built with Docker Compose (Track 2 - Full Stack DevOps).
 
 ## Team
-- YOUR NAME
+- Amitai
+- Tal
 
 ## Architecture
 (to be completed)
