@@ -93,3 +93,17 @@ li {
 .message { margin: 8px 0 0; font-size: 0.9rem; }
 .message.ok { color: #5be39a; }
 .message.error { color: #ff8c8c; }
+
+.right { display: flex; align-items: center; gap: 14px; }
+
+.release {
+  padding: 6px 14px;
+  border: 1px solid #ff8c8c;
+  border-radius: 8px;
+  background: transparent;
+  color: #ff8c8c;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.release:hover { background: #4a1a1a; }
+.release:disabled { opacity: 0.5; cursor: default; }

@@ -60,3 +60,23 @@ def list_entries():
         total_entries=int(r.get(TOTAL_KEY) or 0),
         entries=entries,
     )
+
+
+@app.delete("/entries/<path:plate>")
+def release_entry(plate):
+    """Release a vehicle: remove it from the lot and report how long it stayed."""
+    plate = plate.strip().upper()
+
+    entered_at = r.zscore(PARKED_KEY, plate)
+    # zrem returns how many members it removed (0 if someone else released it first)
+    if entered_at is None or r.zrem(PARKED_KEY, plate) == 0:
+        return jsonify(error="vehicle is not in the lot", plate=plate), 404
+
+    entered_at = int(entered_at)
+    released_at = int(time.time())
+    return jsonify(
+        plate=plate,
+        entered_at=entered_at,
+        released_at=released_at,
+        duration_seconds=released_at - entered_at,
+    )
