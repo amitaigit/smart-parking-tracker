@@ -23,6 +23,13 @@
     </div>
   </section>
 
+  <form id="entry-form" class="entry-form">
+    <input id="plate-input" type="text" placeholder="License plate, e.g. 12-345-67"
+           maxlength="15" autocomplete="off" required>
+    <button type="submit">Add vehicle</button>
+  </form>
+  <p id="message" class="message" hidden></p>
+
   <main>
     <h2>Vehicles in the lot</h2>
     <ul id="entries"></ul>

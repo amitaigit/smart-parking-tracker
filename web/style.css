@@ -68,3 +68,28 @@ li {
 
 .empty { color: #9aa6b8; font-style: italic; }
 [hidden] { display: none; }
+
+.entry-form { display: flex; gap: 8px; margin-top: 24px; }
+.entry-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #2c3647;
+  background: #1a212d;
+  color: #e8ecf2;
+  font-size: 1rem;
+}
+.entry-form button {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.entry-form button:hover { background: #2563eb; }
+
+.message { margin: 8px 0 0; font-size: 0.9rem; }
+.message.ok { color: #5be39a; }
+.message.error { color: #ff8c8c; }
