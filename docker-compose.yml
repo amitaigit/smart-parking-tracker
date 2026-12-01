@@ -14,11 +14,24 @@ services:
   api:
     build: ./api
     ports:
-      - "5000:5000"
+      - "5000:5000"   # published so the camera (or a test script) can POST plates
     environment:
       REDIS_HOST: redis
     depends_on:
       redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  web:
+    build: ./web
+    ports:
+      - "8080:80"
+    depends_on:
+      api:
         condition: service_healthy
 
 volumes:
