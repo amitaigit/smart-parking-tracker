@@ -1,22 +1,21 @@
 name: Docker Build
 
-# When does this workflow run?
 on:
-  push:                # on every push, to any branch
-  workflow_dispatch:   # and manually, from the Actions tab
+  push:                
+  workflow_dispatch:   
 
 jobs:
   build:
-    runs-on: ubuntu-latest   # a fresh Ubuntu machine that GitHub provides for each run
+    runs-on: ubuntu-latest   
     steps:
-      # The machine starts empty, so first download this repo's code onto it
+      
       - name: Check out the code
         uses: actions/checkout@v4
 
-      # Fails if docker-compose.yml has a syntax or logic error
+      
       - name: Validate docker-compose.yml
         run: docker compose config --quiet
 
-      # Builds the api and web images from their Dockerfiles
+      
       - name: Build all images
         run: docker compose build
