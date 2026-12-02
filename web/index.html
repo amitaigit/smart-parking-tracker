@@ -7,34 +7,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Smart Parking Control</h1>
+  <header class="bar">
+    <div class="brand">
+      <svg class="sign" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" fill-rule="evenodd" d="M0 0h11v11H0zM1 1h9v9H1z"/><path fill="#fff" d="M4 3h3v1H4zM4 4h1v1H4zM6 4h1v1H6zM4 5h3v1H4zM4 6h1v2H4z"/></svg>
+      <h1>Smart Parking</h1>
+    </div>
     <span id="status" class="status offline">connecting...</span>
   </header>
+  <div class="road" aria-hidden="true"><div class="car"></div></div>
 
-  <section class="stats">
-    <div class="card">
-      <div class="label">Currently in lot</div>
-      <div id="count" class="value">-</div>
-    </div>
-    <div class="card">
-      <div class="label">Total entries</div>
-      <div id="total" class="value">-</div>
-    </div>
-  </section>
+  <div class="page">
+    <section class="stats">
+      <div><span id="count" class="value">-</span> <span class="label">in the lot now</span></div>
+      <div><span id="total" class="value">-</span> <span class="label">total entries</span></div>
+    </section>
 
-  <form id="entry-form" class="entry-form">
-    <input id="plate-input" type="text" placeholder="License plate, e.g. 12-345-67"
-           maxlength="15" autocomplete="off" required>
-    <button type="submit">Add vehicle</button>
-  </form>
-  <p id="message" class="message" hidden></p>
+    <form id="entry-form" class="entry-form">
+      <input id="plate-input" type="text" placeholder="Enter a license plate, e.g. 12-345-67"
+             maxlength="15" autocomplete="off" required>
+      <button type="submit">Add vehicle</button>
+    </form>
+    <p id="message" class="message" hidden></p>
 
-  <main>
-    <h2>Vehicles in the lot</h2>
-    <ul id="entries"></ul>
-    <p id="empty" class="empty" hidden>The lot is empty.</p>
-  </main>
+    <main>
+      <h2>Vehicles in the lot</h2>
+      <p id="rate" class="rate"></p>
+      <div class="lot">
+        <ul id="entries"></ul>
+        <p id="empty" class="empty" hidden>The lot is empty.</p>
+      </div>
+    </main>
+  </div>
 
   <script src="app.js"></script>
 </body>

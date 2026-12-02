@@ -1,7 +1,6 @@
 services:
   redis:
     image: redis:7-alpine
-    # AOF: Redis appends every write to a log file, so data can be rebuilt after a crash
     command: ["redis-server", "--appendonly", "yes"]
     volumes:
       - redis-data:/data
@@ -17,6 +16,8 @@ services:
       - "5000:5000"   # published so the camera (or a test script) can POST plates
     environment:
       REDIS_HOST: redis
+      HOURLY_RATE: ${HOURLY_RATE:-10}
+      BILLING_STEP_MINUTES: ${BILLING_STEP_MINUTES:-60}
     depends_on:
       redis:
         condition: service_healthy
@@ -35,4 +36,5 @@ services:
         condition: service_healthy
 
 volumes:
-  redis-data:
+  volumes:
+  - ./redis-data:/data:
