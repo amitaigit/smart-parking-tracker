@@ -6,8 +6,8 @@ A small microservices system for a smart parking lot, built with Docker Compose 
  
 ## Team
  
-- <Team member 1>
-- <Team member 2>
+- Amitai
+- Tal
 ## Architecture
  
 Three containers run on one Docker Compose network:
